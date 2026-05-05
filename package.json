@@ -33,11 +33,11 @@
     "hetzner:down": "docker compose --env-file .env.prod -f docker-compose.prod.yml down"
   },
   "dependencies": {
-    "@medusajs/admin-sdk": "2.13.1",
-    "@medusajs/cli": "2.13.1",
-    "@medusajs/framework": "2.13.1",
-    "@medusajs/medusa": "2.13.1",
-    "@medusajs/payment-stripe": "2.13.1",
+    "@medusajs/admin-sdk": "2.14.2",
+    "@medusajs/cli": "2.14.2",
+    "@medusajs/framework": "2.14.2",
+    "@medusajs/medusa": "2.14.2",
+    "@medusajs/payment-stripe": "2.14.2",
     "meilisearch": "^0.56.0",
     "resend": "^6.9.3",
     "sharp": "^0.34.5"
