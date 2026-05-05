@@ -8951,7 +8951,7 @@ __metadata:
     prop-types: "npm:^15.8.1"
     react: "npm:^18.3.1"
     react-dom: "npm:^18.3.1"
-    resend: "npm:^6.9.3"
+    resend: "npm:^6.12.2"
     sharp: "npm:^0.34.5"
     ts-node: "npm:^10.9.2"
     typescript: "npm:^5.6.2"
@@ -13517,7 +13517,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"resend@npm:^6.9.3":
+"resend@npm:^6.12.2":
   version: 6.12.2
   resolution: "resend@npm:6.12.2"
   dependencies:
