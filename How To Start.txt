@@ -1,0 +1,14 @@
+### Copy the prompt below into agent chat to understand how to start the project fully locally and on production
+
+Fresh local development setup prompt:
+
+I just cloned this ecommerce backend template for a new client project. Please inspect the repo docs first, especially be/docs/frontend-handoff.md, be/docs/storefront-api-reference.md, be/docs/storefront-checkout.md, be/docs/configuration-reference.md, and docs/ecommerce-template/07-per-client-setup-runbook.md. Set up local development from scratch: create/env-check .env from .env.template, install dependencies, run migrations, run baseline seed only, create/confirm admin setup steps, verify Store API with publishable key, run build and catalog validation. Then prepare Render deployment using be/render.yaml and list every required Render env var.
+
+Render deployment setup prompt:
+
+Prepare this Medusa backend template for Render deployment. Read be/render.yaml, be/.env.template, be/docs/production-deployment-guide.md, and docs/ecommerce-template/06-deployment-and-env.md. Give me the exact Render Blueprint/env setup checklist, required secrets, database/SSL settings, CORS values, backend/storefront URLs, Stripe/Resend/Meilisearch optional vars, baseline seed guidance, migration/start commands, and production smoke tests. Do not change code unless something is missing or inconsistent.
+
+Full project handoff prompt:
+
+I am starting a new ecommerce client from this backend template. Read be/docs/frontend-handoff.md first, then the API, checkout, env, deployment, and per-client runbook docs. Summarize the setup order, confirm which env vars I need locally and on Render, explain how to run baseline seed vs demo seed, and list the exact checks needed before frontend integration starts. Keep it practical and step-by-step.
+

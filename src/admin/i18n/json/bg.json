@@ -1,0 +1,491 @@
+{
+  "general": {
+    "fullList": "Всички",
+    "original": "Оригинал",
+    "selectAll": "Избери всички",
+    "unselectAll": "Премахни избора",
+    "remaining": "Остават",
+    "areYouSureDescription": "На път сте да изтриете {{entity}} {{title}}. Това действие не може да бъде отменено.",
+    "noRecordsMessageFiltered": "Няма записи, които да съответстват на филтрите"
+  },
+  "actions": {
+    "saveChanges": "Запази промените",
+    "saveAndClose": "Запази и затвори",
+    "editVariantImages": "Редактирай изображения на варианта",
+    "editImages": "Редактирай изображения"
+  },
+  "filters": {
+    "collapse": {
+      "all": "Свий всички"
+    }
+  },
+  "addresses": {
+    "title": "Адреси"
+  },
+  "products": {
+    "media": {
+      "manageImageVariants": "Управление на свързани варианти",
+      "fileTooLarge": "Един или повече файлове надвишават максималния размер от {{size}}: {{name}}",
+      "variantImages": "Изображения на варианта",
+      "showAvailableImages": "Покажи наличните изображения",
+      "availableImages": "Избери изображения",
+      "selectToAdd": "Добавете изображения на продукта към варианта. За да добавите нови изображения, първо ги добавете към продукта.",
+      "removeSelected": "Премахни избраните"
+    },
+    "variantMedia": {
+      "label": "Медия на варианта",
+      "manageVariants": "Управление на варианти",
+      "addToMultipleVariants": "Добави към множество варианти",
+      "manageVariantsDescription": "Управление на свързаните варианти за изображението",
+      "successToast": "Вариантите на изображението бяха успешно обновени.",
+      "emptyState": {
+        "header": "Все още няма медия",
+        "description": "Добавете медия към варианта, за да го покажете в магазина си.",
+        "action": "Добави медия"
+      }
+    },
+    "columns": {
+      "product_display": "Продукт",
+      "variants_count": "Варианти",
+      "sales_channels_display": "Канали за продажба",
+      "collection": "Колекция",
+      "status": "Статус",
+      "thumbnail": "Миниатюра",
+      "title": "Заглавие",
+      "handle": "Идентификатор",
+      "created_at": "Създаден",
+      "updated_at": "Обновен"
+    }
+  },
+  "inventory": {
+    "manageLocationQuantity": "Управление на количеството по локация",
+    "quantityAcrossLocations": "{{quantity}} в {{locations}} локации",
+    "levelDeleted": "Нивото на инвентара беше успешно изтрито."
+  },
+  "customers": {
+    "addresses": {
+      "title": "Адреси",
+      "fields": {
+        "addressName": "Име на адреса",
+        "address1": "Адрес 1",
+        "address2": "Адрес 2",
+        "city": "Град",
+        "province": "Област",
+        "postalCode": "Пощенски код",
+        "country": "Държава",
+        "phone": "Телефон",
+        "company": "Фирма",
+        "countryCode": "Код на държавата",
+        "provinceCode": "Код на областта"
+      },
+      "create": {
+        "header": "Създаване на адрес",
+        "hint": "Създайте нов адрес за клиента.",
+        "successToast": "Адресът беше успешно създаден."
+      }
+    }
+  },
+  "orders": {
+    "giftCardsStoreCreditLines": "Подаръчни карти и кредитни линии",
+    "creditLines": {
+      "title": "Кредитни линии",
+      "total": "Сума на всички кредитни линии",
+      "creditOrDebit": "Кредит / Дебит",
+      "createCreditLine": "Създай кредитна линия",
+      "createCreditLineSuccess": "Кредитната линия беше успешно създадена",
+      "createCreditLineError": "Грешка при създаване на кредитна линия",
+      "createCreditLineDescription": "Създай кредитна линия за сума {{amount}}",
+      "operation": "Операция",
+      "credit": "Кредит",
+      "creditDescription": "Добавя положителна сума към поръчката",
+      "debit": "Дебит",
+      "debitDescription": "Изважда отрицателна сума от поръчката"
+    },
+    "balanceSettlement": {
+      "title": "Уравняване на баланса",
+      "settlementType": "Тип на уравняването",
+      "settlementTypes": {
+        "paymentMethod": "Метод на плащане",
+        "paymentMethodDescription": "Възстановяване на сумата по метода на плащане",
+        "creditLine": "Кредит в магазина",
+        "creditLineDescription": "Възстановяване на сумата като кредит в магазина"
+      }
+    },
+    "export": {
+      "header": "Експортиране на списъка с поръчки",
+      "description": "Експортирайте списъка с поръчки в CSV файл.",
+      "success": {
+        "title": "Експортирането започна",
+        "description": "Ще бъдете уведомени, когато експортът е готов."
+      },
+      "filters": {
+        "title": "Филтри",
+        "description": "Следните филтри ще бъдат приложени към експорта."
+      }
+    },
+    "summary": {
+      "totalAfterDiscount": "Общо след отстъпка"
+    },
+    "payment": {
+      "totalStoreCreditRefunds": "Общо възстановени суми от кредит в магазина"
+    },
+    "returns": {
+      "estDifference": "Очаквана разлика"
+    },
+    "exchanges": {
+      "carryOverPromotion": "Пренеси промоциите",
+      "carryOverPromotionHint": "Приложи промоциите от поръчката към артикулите за замяна",
+      "carryOverPromotionTooltip": "Само промоции с фиксиран тип и разпределение ВСЕКИ и промоции с процентен тип и разпределение ВСЕКИ или ОБЩО могат да бъдат пренесени към изходящи артикули за замяна."
+    },
+    "allocateItems": {
+      "toast": {
+        "error": "Неуспешно разпределение на следните артикули: {{items}}"
+      }
+    },
+    "shipment": {
+      "trackingUrl": "URL за проследяване",
+      "labelUrl": "URL на етикета"
+    }
+  },
+  "draftOrders": {
+    "list": {
+      "noRecordsMessage": "Не са намерени чернови на поръчки",
+      "description": "Създайте нова чернова на поръчка, за да започнете.",
+      "filtered": {
+        "heading": "Няма намерени резултати",
+        "description": "Няма чернови на поръчки, които да съответстват на филтрите ви."
+      }
+    }
+  },
+  "stockLocations": {
+    "list": {
+      "noRecordsMessage": "Няма записи",
+      "noRecordsMessageEmpty": "Не са намерени локации",
+      "noRecordsMessageFiltered": "Не са намерени локации, съответстващи на филтрите"
+    },
+    "delete": {
+      "successToast": "Локация \"{{name}}\" беше успешно изтрита."
+    },
+    "sidebar": {
+      "shippingOptionTypes": {
+        "label": "Типове опции за доставка",
+        "description": "Групирай опциите за доставка по типове"
+      }
+    },
+    "shippingOptions": {
+      "fields": {
+        "type": "Тип на опцията за доставка"
+      }
+    }
+  },
+  "taxRegions": {
+    "create": {
+      "errors": {
+        "missingProvider": "Доставчикът е задължителен при създаване на данъчен регион.",
+        "missingCountry": "Държавата е задължителна при създаване на данъчен регион."
+      }
+    },
+    "edit": {
+      "header": "Редактиране на данъчен регион",
+      "hint": "Редактирайте детайлите на данъчния регион.",
+      "successToast": "Данъчният регион беше успешно обновен."
+    },
+    "provider": {
+      "header": "Данъчен доставчик"
+    },
+    "fields": {
+      "taxProvider": "Данъчен доставчик",
+      "targets": {
+        "options": {
+          "shippingOption": "Опции за доставка"
+        },
+        "placeholders": {
+          "shippingOption": "Търсене на опции за доставка"
+        },
+        "tags": {
+          "shippingOption": "Опция за доставка"
+        }
+      }
+    }
+  },
+  "promotions": {
+    "fields": {
+      "allocationTooltip": "\"Всеки\" налага ограничението на количеството за всеки артикул, а \"Веднъж\" налага ограничението на количеството за цялата количка",
+      "taxInclusive": "С включен данък",
+      "usageLimit": "Лимит на употреба",
+      "usage": "Употреба",
+      "conditions": {
+        "target-rules": {
+          "order": {
+            "title": "Към кои артикули ще се приложи промоцията?",
+            "description": "Промоцията ще бъде приложена към артикули, които отговарят на следните условия."
+          },
+          "shipping_methods": {
+            "title": "Към кои методи на доставка ще се приложи промоцията?",
+            "description": "Промоцията ще бъде приложена към методи на доставка, които отговарят на следните условия."
+          },
+          "items": {
+            "title": "Към кои артикули ще се приложи промоцията?",
+            "description": "Промоцията ще бъде приложена към артикули, които отговарят на следните условия."
+          }
+        }
+      }
+    },
+    "form": {
+      "taxInclusive": {
+        "title": "Промоцията включва ли данъци?",
+        "description": "Активирайте това поле, за да приложите промоцията след данъците"
+      },
+      "allocation": {
+        "once": {
+          "title": "Веднъж",
+          "description": "Прилага стойността към ограничен брой артикули"
+        }
+      },
+      "value": {
+        "invalid": "Невалидна стойност на промоцията"
+      },
+      "limit": {
+        "title": "Лимит на употреба",
+        "description": "Максимален брой пъти, в които тази промоция може да бъде използвана във всички поръчки. Оставете празно за неограничена употреба."
+      }
+    }
+  },
+  "campaigns": {
+    "fields": {
+      "totalUsedByAttribute": "Общо използвани"
+    },
+    "budget": {
+      "attribute": {
+        "customer_id": "клиент",
+        "customer_email": "имейл"
+      },
+      "fields": {
+        "budgetAttribute": "Ограничи употребата по",
+        "budgetAttributeTooltip": "Определете колко пъти промоцията може да бъде използвана от всеки клиент или имейл.",
+        "totalUsedByAttribute": "Лимит на бюджета по: {{attribute}}",
+        "totalUsedByAttributeCustomerId": "Лимит на бюджета по клиент",
+        "totalUsedByAttributeEmail": "Лимит на бюджета по имейл"
+      },
+      "type": {
+        "useByAttribute": {
+          "title": "Употреба по атрибут (клиент, имейл и т.н.)",
+          "titleCustomerId": "Употреба по клиент",
+          "titleEmail": "Употреба по имейл",
+          "description": "Задайте ограничение за броя пъти, в които промоцията може да бъде използвана от конкретна стойност на атрибут."
+        }
+      }
+    }
+  },
+  "homepageBanners": {
+    "sidebar": "Банери за начална страница",
+    "title": "Банери за начална страница",
+    "subtitle": "Добавяйте изображения за банери към съществуващи Medusa промоции.",
+    "unknownError": "Възникна неизвестна грешка.",
+    "createTitle": "Създаване на промоционален банер",
+    "editTitle": "Редактиране на промоционален банер",
+    "findPromotion": "Намери промоция",
+    "findPromotionPlaceholder": "Търсене по име на кампания, код или идентификатор",
+    "promotion": "Промоция",
+    "selectPromotion": "Изберете промоция",
+    "alreadyHasBanner": "вече има банер",
+    "desktopImageUrl": "URL на десктоп изображение",
+    "mobileImageUrl": "URL на мобилно изображение",
+    "ctaUrlOverride": "Заместващ CTA URL",
+    "ctaPlaceholder": "/search?q=lenor",
+    "altTextOverride": "Заместващ alt текст",
+    "promotionTitlePlaceholder": "Заглавие на промоцията",
+    "position": "Позиция",
+    "enabled": "Активен",
+    "createButton": "Създай банер",
+    "updateButton": "Обнови банера",
+    "saving": "Запазване...",
+    "cancel": "Отказ",
+    "existingTitle": "Съществуващи промоционални банери",
+    "loading": "Зареждане на банери...",
+    "empty": "Все още няма промоционални банери.",
+    "uploading": "Качване на {{type}} изображение...",
+    "desktop": "десктоп",
+    "mobile": "мобилно",
+    "imageUploaded": "Изображението беше качено",
+    "uploadFailed": "Качването беше неуспешно",
+    "loadBannersFailed": "Банерите не можаха да бъдат заредени",
+    "loadPromotionsFailed": "Промоциите не можаха да бъдат заредени",
+    "loadDataFailed": "Данните за банерите не можаха да бъдат заредени",
+    "selectPromotionError": "Изберете промоция",
+    "duplicatePromotionError": "Тази промоция вече има банер за началната страница",
+    "saveFailed": "Банерът не можа да бъде запазен",
+    "created": "Банерът беше създаден",
+    "updated": "Банерът беше обновен",
+    "deleted": "Банерът беше изтрит",
+    "deleteFailed": "Банерът не можа да бъде изтрит",
+    "deleteConfirm": "Да се изтрие ли банерът за \"{{title}}\"?",
+    "code": "Код",
+    "noCode": "Няма код",
+    "status": "Статус",
+    "unknownStatus": "неизвестен",
+    "discount": "Отстъпка",
+    "notConfigured": "Не е конфигурирано",
+    "noDescription": "Няма описание на кампанията",
+    "activeWindow": "Активен период",
+    "to": "до",
+    "usage": "Употреба",
+    "unlimited": "неограничено",
+    "noDate": "Няма дата",
+    "invalidDate": "Невалидна дата",
+    "enabledStatus": "Активен",
+    "disabledStatus": "Неактивен",
+    "defaultCta": "CTA по подразбиране",
+    "noDiscountLabel": "Няма етикет за отстъпка",
+    "bannerPreviewAlt": "Преглед на банера",
+    "promotionBannerAlt": "Промоционален банер",
+    "edit": "Редактирай",
+    "delete": "Изтрий"
+  },
+  "translations": {
+    "domain": "Преводи",
+    "settings": {
+      "header": "Управление на преводими обекти",
+      "successToast": "Настройките бяха успешно обновени"
+    },
+    "actions": {
+      "manage": "Управление на преводите",
+      "manageEntities": "Управление на обекти",
+      "manageLocales": "Управление на езици"
+    },
+    "subtitle": "Управлявайте преводите на данните си в Medusa",
+    "list": {
+      "metrics": "{{translated}} от {{total}} превода"
+    },
+    "edit": {
+      "successToast": "Преводите бяха успешно обновени",
+      "unsavedChanges": {
+        "title": "Незапазени преводи",
+        "description": "Не губете работата си. Имате промени, които все още не са запазени"
+      }
+    },
+    "bulk": {
+      "header": "Редактор за масови преводи",
+      "mainColumn": "Език"
+    },
+    "activeLocales": {
+      "heading": "Езици",
+      "subtitle": "Активирани преводи",
+      "noLocalesTip": "Конфигурирайте поне един език, за да започнете да превеждате данните си",
+      "noLocalesTipConfigureAction": "Конфигурирай"
+    },
+    "completion": {
+      "heading": "Преведени полета",
+      "translated": "Преведени",
+      "toTranslate": "Липсващи",
+      "footer": "Езици"
+    }
+  },
+  "store": {
+    "defaultLocale": "Език по подразбиране",
+    "locales": "Езици",
+    "removeLocaleWarning_one": "На път сте да премахнете {{count}} език от магазина си. Всеки превод, използващ този език, ще бъде премахнат.",
+    "removeLocaleWarning_other": "На път сте да премахнете {{count}} езика от магазина си. Всеки превод, използващ тези езици, ще бъде премахнат.",
+    "localeAlreadyAdded": "Езикът вече е добавен към магазина ви.",
+    "toast": {
+      "localesUpdated": "Езиците бяха успешно обновени",
+      "localesRemoved": "Езиците бяха успешно премахнати от магазина"
+    }
+  },
+  "refundReasons": {
+    "domain": "Причини за възстановяване",
+    "subtitle": "Управлявайте причините за издаване на възстановявания.",
+    "calloutHint": "Управлявайте причините за категоризиране на възстановяванията.",
+    "editReason": "Редактиране на причина за възстановяване",
+    "create": {
+      "header": "Добавяне на причина за възстановяване",
+      "subtitle": "Посочете най-честите причини за възстановяване.",
+      "hint": "Създайте нова причина за възстановяване, за да категоризирате възстановяванията.",
+      "successToast": "Причината за възстановяване {{label}} беше успешно създадена."
+    },
+    "edit": {
+      "header": "Редактиране на причина за възстановяване",
+      "subtitle": "Редактирайте стойността на причината за възстановяване.",
+      "successToast": "Причината за възстановяване {{label}} беше успешно обновена."
+    },
+    "delete": {
+      "confirmation": "На път сте да изтриете причината за възстановяване \"{{label}}\". Това действие не може да бъде отменено.",
+      "successToast": "Причината за възстановяване беше успешно изтрита."
+    },
+    "fields": {
+      "label": {
+        "label": "Етикет",
+        "placeholder": "Жест на добра воля"
+      },
+      "code": {
+        "label": "Код",
+        "placeholder": "zhest_na_dobra_volya"
+      },
+      "description": {
+        "label": "Описание",
+        "placeholder": "Клиентът е имал лошо пазарско изживяване"
+      }
+    }
+  },
+  "shippingOptionTypes": {
+    "domain": "Типове опции за доставка",
+    "subtitle": "Организирайте опциите си за доставка по типове.",
+    "create": {
+      "header": "Създаване на тип опция за доставка",
+      "hint": "Създайте нов тип опция за доставка, за да категоризирате опциите си за доставка.",
+      "successToast": "Типът опция за доставка {{label}} беше успешно създаден."
+    },
+    "edit": {
+      "header": "Редактиране на тип опция за доставка",
+      "successToast": "Типът опция за доставка {{label}} беше успешно обновен."
+    },
+    "delete": {
+      "confirmation": "На път сте да изтриете типа опция за доставка \"{{label}}\". Това действие не може да бъде отменено.",
+      "successToast": "Типът опция за доставка \"{{label}}\" беше успешно изтрит."
+    },
+    "fields": {
+      "label": "Етикет",
+      "code": "Код",
+      "description": "Описание"
+    }
+  },
+  "labels": {
+    "selectValue": "Изберете стойност",
+    "selectValues": "Изберете стойности"
+  },
+  "fields": {
+    "reference": "Референция",
+    "reference_id": "ID на референцията",
+    "enabledInStore": "Активирано в магазина",
+    "isReturn": "Връщане",
+    "promotionCode": "Промоционален код",
+    "serviceZone": "Зона на обслужване",
+    "creditTotal": "Общо кредитни линии"
+  },
+  "views": {
+    "save": "Запази",
+    "saveAsNew": "Запази като нов изглед",
+    "updateDefaultForEveryone": "Обнови по подразбиране за всички",
+    "updateViewName": "Обнови изгледа",
+    "prompts": {
+      "updateDefault": {
+        "title": "Обновяване на изгледа по подразбиране",
+        "description": "Това ще обнови изгледа по подразбиране за всички потребители. Сигурни ли сте?",
+        "confirmText": "Обнови за всички",
+        "cancelText": "Отказ"
+      },
+      "updateView": {
+        "title": "Обновяване на изгледа",
+        "description": "Сигурни ли сте, че искате да обновите \"{{name}}\"?",
+        "confirmText": "Обнови",
+        "cancelText": "Отказ"
+      }
+    }
+  },
+  "auth": {
+    "login": {
+      "authenticationFailed": "Неуспешна автентикация",
+      "cloud": "Влезте с Medusa Cloud"
+    }
+  }
+}

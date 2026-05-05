@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(openssl rand:*)",
+      "WebFetch(domain:medium.com)",
+      "WebFetch(domain:hackmd.io)",
+      "Bash(chmod +x /Users/zahari.mikov/Ecommerce_Medusa_Backend/setup.sh)",
+      "Bash(npx medusa:*)",
+      "Bash(git -C /Users/zahari.mikov/Ecommerce_Medusa_Backend remote -v)",
+      "Bash(git -C /Users/zahari.mikov/Ecommerce_Medusa_Backend add src/api/store/products/filtered/route.ts)",
+      "Bash(git -C:*)",
+      "Bash(git push:*)",
+      "WebFetch(domain:www.npmjs.com)",
+      "WebFetch(domain:www.meilisearch.com)",
+      "WebFetch(domain:github.com)",
+      "Bash(git add:*)",
+      "Bash(curl -s \"https://hub.docker.com/v2/repositories/getmeili/meilisearch/tags?page_size=20&ordering=last_updated\")",
+      "Bash(curl -s \"https://hub.docker.com/v2/repositories/getmeili/meilisearch/tags?page_size=100&ordering=last_updated\")",
+      "Bash(chmod +x /Users/zahari.mikov/Ecommerce_Medusa_Backend/scripts/backup-db.sh /Users/zahari.mikov/Ecommerce_Medusa_Backend/scripts/restore-db.sh /Users/zahari.mikov/Ecommerce_Medusa_Backend/scripts/hetzner-snapshot.sh)",
+      "Bash(find /Users/zahari.mikov/Ecommerce_Medusa_Backend/docs -name *.md -type f)",
+      "Bash(find /Users/zahari.mikov/Ecommerce_Medusa_Backend -type d -name scripts -o -type d -name seed* -o -type d -name data*)",
+      "Bash(find /Users/zahari.mikov/Ecommerce_Medusa_Backend -path ./node_modules -prune -o -type f -name *.json -print)",
+      "Read(//Users/zahari.mikov/Ecommerce_Medusa_Backend/**)",
+      "Bash(git status:*)",
+      "Bash(git check-ignore:*)",
+      "Bash(chmod +x /Users/zahari.mikov/Ecommerce_Medusa_Backend/deploy.sh)"
+    ]
+  }
+}

@@ -1,0 +1,175 @@
+name: jotis_medusa_prod
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-medusa}
+      POSTGRES_USER: ${POSTGRES_USER:-medusa}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - medusa_private
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    networks:
+      - medusa_private
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  meilisearch:
+    image: getmeili/meilisearch:v1.39
+    restart: unless-stopped
+    environment:
+      MEILI_ENV: production
+      MEILI_MASTER_KEY: ${MEILI_MASTER_KEY:?MEILI_MASTER_KEY is required}
+      MEILI_NO_ANALYTICS: "true"
+      MEILI_MAX_INDEXING_MEMORY: ${MEILI_MAX_INDEXING_MEMORY:-512Mb}
+    volumes:
+      - meilisearch_data:/meili_data
+    networks:
+      - medusa_private
+
+  medusa-server:
+    build:
+      context: .
+      dockerfile: Dockerfile.hetzner
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      meilisearch:
+        condition: service_started
+    env_file:
+      - path: .env.prod
+        required: false
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 9000
+      DATABASE_URL: postgresql://${POSTGRES_USER:-medusa}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-medusa}
+      DATABASE_SSL: "false"
+      ENABLE_REDIS: "true"
+      REDIS_URL: redis://redis:6379
+      RATE_LIMIT_REDIS_URL: redis://redis:6379
+      MEDUSA_WORKER_MODE: server
+      MEILISEARCH_HOST: http://meilisearch:7700
+      MEILISEARCH_API_KEY: ${MEILI_MASTER_KEY}
+      FILE_STORAGE_PROVIDER: local
+      FILE_UPLOAD_DIR: /data/static
+      RUN_MIGRATIONS: ${RUN_MIGRATIONS:-true}
+      RUN_MEILISEARCH_REINDEX_ON_START: ${RUN_MEILISEARCH_REINDEX_ON_START:-true}
+    volumes:
+      - medusa_uploads:/data/static
+    networks:
+      - medusa_private
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:9000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+  medusa-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.hetzner
+    restart: unless-stopped
+    depends_on:
+      medusa-server:
+        condition: service_healthy
+    env_file:
+      - path: .env.prod
+        required: false
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://${POSTGRES_USER:-medusa}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-medusa}
+      DATABASE_SSL: "false"
+      ENABLE_REDIS: "true"
+      REDIS_URL: redis://redis:6379
+      RATE_LIMIT_REDIS_URL: redis://redis:6379
+      MEDUSA_WORKER_MODE: worker
+      MEILISEARCH_HOST: http://meilisearch:7700
+      MEILISEARCH_API_KEY: ${MEILI_MASTER_KEY}
+      FILE_STORAGE_PROVIDER: local
+      FILE_UPLOAD_DIR: /data/static
+      RUN_MIGRATIONS: "false"
+      RUN_MEILISEARCH_REINDEX_ON_START: "false"
+    volumes:
+      - medusa_uploads:/data/static
+    networks:
+      - medusa_private
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      medusa-server:
+        condition: service_healthy
+    environment:
+      HETZNER_BACKEND_HOST: ${HETZNER_BACKEND_HOST:?HETZNER_BACKEND_HOST is required}
+      CADDY_ACME_EMAIL: ${CADDY_ACME_EMAIL:?CADDY_ACME_EMAIL is required}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./ops/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - medusa_private
+
+  backup:
+    build:
+      context: ./ops/backup
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - path: .env.prod
+        required: false
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-medusa}
+      POSTGRES_USER: ${POSTGRES_USER:-medusa}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+      POSTGRES_HOST: postgres
+      BACKUP_SCHEDULE_SECONDS: ${BACKUP_SCHEDULE_SECONDS:-86400}
+      RESTIC_REPOSITORY: ${RESTIC_REPOSITORY:?RESTIC_REPOSITORY is required}
+      RESTIC_PASSWORD: ${RESTIC_PASSWORD:?RESTIC_PASSWORD is required}
+      RESTIC_FORGET_ARGS: ${RESTIC_FORGET_ARGS:---keep-daily 7 --keep-weekly 4 --keep-monthly 3}
+    volumes:
+      - medusa_uploads:/backup-source/uploads:ro
+      - caddy_data:/backup-source/caddy-data:ro
+      - ./ops/backup:/scripts:ro
+      - ./.env.prod:/backup-source/env/.env.prod:ro
+    networks:
+      - medusa_private
+
+volumes:
+  postgres_data:
+  redis_data:
+  meilisearch_data:
+  medusa_uploads:
+  caddy_data:
+  caddy_config:
+
+networks:
+  medusa_private:
+    driver: bridge

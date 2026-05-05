@@ -1,0 +1,66 @@
+{
+  "name": "custom-medusa-ecommerce-backend",
+  "version": "1.0.0",
+  "description": "MedusaJS v2 headless commerce backend — multi-tenant boilerplate for Bulgarian web agency.",
+  "author": "Dcayyy",
+  "license": "MIT",
+  "keywords": [
+    "postgres",
+    "typescript",
+    "ecommerce",
+    "headless",
+    "medusa"
+  ],
+  "scripts": {
+    "build": "medusa build",
+    "predeploy": "medusa db:migrate",
+    "seed": "medusa exec ./src/scripts/seed.ts",
+    "seed:baseline": "RUN_DEMO_SEED=false medusa exec ./src/scripts/seed.ts",
+    "seed:demo": "RUN_DEMO_SEED=true medusa exec ./src/scripts/seed.ts",
+    "validate:catalog": "medusa exec ./src/scripts/validate-catalog.ts",
+    "migrate:static-assets": "medusa exec ./src/scripts/migrate-static-assets.ts",
+    "start": "medusa start",
+    "dev": "medusa develop",
+    "test:integration:http": "TEST_TYPE=integration:http NODE_OPTIONS=--experimental-vm-modules jest --silent=false --runInBand --forceExit",
+    "test:integration:modules": "TEST_TYPE=integration:modules NODE_OPTIONS=--experimental-vm-modules jest --silent=false --runInBand --forceExit",
+    "test:unit": "TEST_TYPE=unit NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit",
+    "docker:up": "docker compose up --build -d",
+    "docker:down": "docker compose down",
+    "docker:logs": "docker compose logs -f medusa",
+    "hetzner:config": "docker compose --env-file .env.prod -f docker-compose.prod.yml config",
+    "hetzner:up": "docker compose --env-file .env.prod -f docker-compose.prod.yml up -d --build",
+    "hetzner:logs": "docker compose --env-file .env.prod -f docker-compose.prod.yml logs -f medusa-server",
+    "hetzner:down": "docker compose --env-file .env.prod -f docker-compose.prod.yml down"
+  },
+  "dependencies": {
+    "@medusajs/admin-sdk": "2.13.1",
+    "@medusajs/cli": "2.13.1",
+    "@medusajs/framework": "2.13.1",
+    "@medusajs/medusa": "2.13.1",
+    "@medusajs/payment-stripe": "2.13.1",
+    "meilisearch": "^0.56.0",
+    "resend": "^6.9.3",
+    "sharp": "^0.34.5"
+  },
+  "devDependencies": {
+    "@medusajs/test-utils": "2.13.1",
+    "@swc/core": "^1.7.28",
+    "@swc/jest": "^0.2.36",
+    "@types/jest": "^29.5.13",
+    "@types/node": "^20.12.11",
+    "@types/react": "^18.3.2",
+    "@types/react-dom": "^18.2.25",
+    "jest": "^29.7.0",
+    "patch-package": "^8.0.1",
+    "prop-types": "^15.8.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.6.2",
+    "vite": "^5.4.14",
+    "yalc": "^1.0.0-pre.53"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
